@@ -496,6 +496,7 @@ footer.site{font-size:14px}
 .sale-box-h{font-size:22px;line-height:1.3;margin:0 0 10px}
 .sale-box p{margin:0;font-size:17px;line-height:1.55}
 @media (max-width:640px){.sale-box .desk-br{display:none}}
+@media (min-width:641px){.sale-rows .mob-br{display:none}}
 .sale-rows{margin:0 0 36px;display:grid;gap:14px;font-size:18px;line-height:1.45}
 .sale-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:12px}
 .sale-row dt{font-family:var(--mono);font-size:14px;color:var(--muted);padding-top:3px}
@@ -578,11 +579,11 @@ const SITE = {
     start: "2026-12-10", end: "2026-12-19",
     datesText: "10–12.12 | 17–19.12.2026",
     weekends: ["10–12.12.2026", "17–19.12.2026"],
-    opening: "יום חמישי, 10.12.26, בשעה 18:00",
+    opening: "יום חמישי, 10.12.26,\nבשעה 18:00",
     days: "חמישי–שישי–שבת",
     hours: [["חמישי","18:00–21:00"], ["שישי–שבת","10:00–14:00"]],
     prices: "200–3,000 ₪",
-    address: "שביל המפעל 5, קומה 4, תל אביב",
+    address: "שביל המפעל 5, קומה 4,\nתל אביב",
     payment: "התשלום באשראי או במזומן",
     count: "90 אמנים ואמניות",
     poster: "img/sale-2026.jpg",
@@ -1646,6 +1647,7 @@ function nmSpan(n){return (NAME_BREAKS[n]||n).split("|").map(p=>`<span class="nm
 // Sale exhibition (opening page): same head as the exhibition template, then details + the poster
 function saleView(x){
   const today=new Date().toISOString().slice(0,10), soon=today<x.start;
+  const mbr=t=>esc(t).replace(/\n/g," <br class=\"mob-br\">");  // line break on mobile only
   const row=(h,v)=>`<div class="sale-row"><dt>${h}</dt><dd>${v}</dd></div>`;
   return `
   <section class="hero is-current sale">
@@ -1659,11 +1661,11 @@ function saleView(x){
     <div class="sale-body">
       <div class="sale-info">
         <dl class="sale-rows">
-          ${x.opening?row("פתיחה",esc(x.opening)):""}
+          ${x.opening?row("פתיחה",mbr(x.opening)):""}
           ${row("מתי",`${esc(x.days)}<br>${x.weekends.map(w=>`<bdi>${esc(w)}</bdi>`).join("<br>")}`)}
           ${x.hours?row("שעות",x.hours.map(([d,t])=>`${esc(d)} <bdi dir="ltr">${esc(t)}</bdi>`).join("<br>")):""}
           ${row("מחירים",`<bdi>${esc(x.prices)}</bdi>`)}
-          ${row("איפה",esc(x.address))}
+          ${row("איפה",mbr(x.address))}
           ${row("תשלום",esc(x.payment.replace(/^התשלום /,"")))}
         </dl>
         <h2 class="sale-h">${esc(x.count)}</h2>
