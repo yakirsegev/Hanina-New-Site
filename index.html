@@ -490,6 +490,11 @@ footer.site{font-size:14px}
 @media (min-width:900px){.sale-body{grid-template-columns:minmax(0,1fr) minmax(0,462px);gap:64px}}
 .sale-poster{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:100%}
 .sale-poster img{display:block;width:100%;height:auto}
+.sale-poster{position:relative}
+.sale-poster img{transition:opacity .5s ease}
+.sale-poster img.rot{position:absolute;inset:0;height:100%;object-fit:contain;background:var(--bg,#fff);opacity:0}
+.sale-poster[data-rot] img:not(.on){opacity:0}
+.sale-poster img.rot.on{opacity:1}
 @media (min-width:900px){.sale-side{grid-column:2;grid-row:1}.sale-info{grid-column:1;grid-row:1}}
 .sale-box{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
 .sale-box img{display:block;width:100%;height:auto;margin-bottom:18px}
@@ -590,7 +595,12 @@ const SITE = {
     box: {title: "חדש! פרויקט הקופסה הסודית! האם תצליחו לזהות?",
           text: "עשרות יצירות אמנות בקופסאות קרטון ללא ציון שם האמנים,\nבמחיר של 200 ש״ח | היצירות חתומות בגב הקופסה",
           img: "img/sale-box.jpg"},
-    works: [{img:"img/sale-2026.jpg", title:"תערוכת מכירה Hanina Sale · 10–12.12, 17–19.12.2026"}],
+    /* Poster slot: the poster opens, then these images loop with it, every 2 seconds */
+    rotate: ["img/sale-rot-1.jpg","img/sale-rot-2.jpg","img/sale-rot-3.jpg","img/sale-rot-4.jpg","img/sale-rot-5.jpg","img/sale-rot-6.jpg"],
+    rotateMs: 2000,
+    works: [{img:"img/sale-2026.jpg", title:"תערוכת מכירה Hanina Sale · 10–12.12, 17–19.12.2026"},
+      {img:"img/sale-rot-1.jpg", title:""},{img:"img/sale-rot-2.jpg", title:""},{img:"img/sale-rot-3.jpg", title:""},
+      {img:"img/sale-rot-4.jpg", title:""},{img:"img/sale-rot-5.jpg", title:""},{img:"img/sale-rot-6.jpg", title:""}],
     artists: ["אוסקר אבוש","ורד אהרונוביץ","מיכל אורגיל","יערה אורן","אלחנדרה אוקרט","ציקי אייזנברג","זהר אלף","כרמית אסטגי דבורה","דליה חי אקו","עדי ארגוב","אליהו אריק בוקובזה","לירון בורלא","פנינה ביגץ","נטע בכרך","דניאל מנו בלה","צבי בן ארץ","רותי בן יעקב","אילת בן פורת","טובית בסירטמן","עירית בראל בסן","אורית ברטיני שביט","אדו גולדפרב","אנדרס גורביץ","יפעת גלעדי","שירה גפשטיין",
       "עדי גרף","אורנה דגני","בת שבע האס","עדי ט. הופמן","רקפת וינר עומר","מיטל וייסמן","ראומה זוהר חיות","נטליה זורבובה","דליה זרחיה","בלה חבצקין","עדן חלפון","הילה חסידים","אבי יאיר","מיכאל יגודין","חנה יגר","אוסנת יהלי-סרבגילי","שי יחזקאלי","אתי יעקבי","עינת יערי","אורית ישי","רעות ישעיהו","ענבל מארי כהן","ללי כץ","אילן כרמי","גילי לב ארי",
       "דינה לוי","ורד לוי","גילית לוין רונן","שקד ליאור","אגם ליברטי","נעמי לינזן","שירי לס","פלורה מלינש","יבגני מרמן","מירי נשרי","נמרוד נשרי","שני סאסי","ינאי סגל","מאיר סידי","הילה סלעי","שיראל ספרא","עדי עברי","ירמי עדני","דורון עובד","ענת עופר","לילי פישר","טובה פסח","ליהוא פקט","ענבר פרים","רבקה פרס",
@@ -1672,7 +1682,7 @@ function saleView(x){
         <ul class="sale-names">${x.artists.map(n=>`<li>${nmSpan(n)}</li>`).join("")}</ul>
       </div>
       <div class="sale-side">
-        <button class="zoom sale-poster" data-zoom="0" aria-label="הגדלת ההזמנה"><img src="${esc(x.poster)}" alt="${esc(x.title+" "+x.titleEn+" – "+x.subtitle+", "+x.datesText)}"></button>
+        <button class="zoom sale-poster" data-zoom="0" data-rot aria-label="הגדלת ההזמנה"><img class="on" src="${esc(x.poster)}" alt="${esc(x.title+" "+x.titleEn+" – "+x.subtitle+", "+x.datesText)}">${(x.rotate||[]).map(r=>`<img class="rot" src="${esc(r)}" alt="" loading="lazy">`).join("")}</button>
         ${x.box?`<div class="sale-box">${x.box.img?`<img src="${esc(x.box.img)}" alt="${esc(x.box.title)}" loading="lazy">`:""}<h2 class="sale-box-h">${esc(x.box.title)}</h2><p>${esc(x.box.text).replace(/\n/g," <br class=\"desk-br\">")}</p></div>`:""}
       </div>
     </div>
@@ -1856,7 +1866,21 @@ function setTones(){
     img.complete&&img.naturalWidth?run():img.addEventListener("load",run,{once:true});
   });
 }
+let rotTimer=null;
+function startRot(){
+  clearInterval(rotTimer);
+  const b=app.querySelector("[data-rot]"); if(!b||matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  const imgs=[...b.querySelectorAll("img")]; if(imgs.length<2) return;
+  imgs.slice(1).forEach(im=>{im.loading="eager"}); // preload the loop
+  let i=0;
+  rotTimer=setInterval(()=>{
+    if(!b.isConnected){clearInterval(rotTimer);return}
+    imgs[i].classList.remove("on"); i=(i+1)%imgs.length; imgs[i].classList.add("on");
+    b.dataset.zoom=String(i); // zoom opens the image now showing
+  },SITE.current.rotateMs||2000);
+}
 function startSlider(){
+  startRot();
   clearInterval(slideTimer);
   const sl=app.querySelector("[data-slider]"); if(!sl||matchMedia("(prefers-reduced-motion:reduce)").matches) return;
   // Home page only: crossfade to the next image every 3.5 seconds
