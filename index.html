@@ -573,6 +573,7 @@ const SITE = {
     start: "2026-12-10", end: "2026-12-19",
     datesText: "10–12.12 | 17–19.12.2026",
     weekends: ["10–12.12.2026", "17–19.12.2026"],
+    opening: "יום חמישי, 10.12.26, בשעה 18:00",
     days: "חמישי–שישי–שבת",
     prices: "200–3,000 ₪",
     address: "שביל המפעל 5, קומה 4, תל אביב",
@@ -1649,6 +1650,7 @@ function saleView(x){
     <div class="sale-body">
       <div class="sale-info">
         <dl class="sale-rows">
+          ${x.opening?row("פתיחה",esc(x.opening)):""}
           ${row("מתי",`${esc(x.days)}<br>${x.weekends.map(w=>`<bdi>${esc(w)}</bdi>`).join("<br>")}`)}
           ${row("מחירים",`<bdi>${esc(x.prices)}</bdi>`)}
           ${row("איפה",esc(x.address))}
