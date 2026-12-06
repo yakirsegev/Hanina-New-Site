@@ -1938,6 +1938,16 @@ function fitNames(){
 }
 addEventListener("resize",()=>{clearTimeout(fitNames.t);fitNames.t=setTimeout(fitNames,150)});
 if(document.fonts) document.fonts.ready.then(()=>fitNames());
+// Sale page (desktop): size the poster so its bottom lines up with the end of the artist-name list
+function fitPoster(){
+  const body=app.querySelector(".sale-body"); if(!body) return;
+  const info=body.querySelector(".sale-info"), img=body.querySelector(".sale-poster img");
+  if(innerWidth<900||!img.naturalWidth){body.style.gridTemplateColumns="";return}
+  const r=img.naturalWidth/img.naturalHeight, max=body.clientWidth*0.5;
+  for(let i=0;i<4;i++){const w=Math.min(max,Math.round(info.offsetHeight*r)); body.style.gridTemplateColumns=`minmax(0,1fr) ${w}px`;}
+}
+addEventListener("resize",()=>{clearTimeout(fitPoster.t);fitPoster.t=setTimeout(fitPoster,150)});
+if(document.fonts) document.fonts.ready.then(()=>fitPoster());
 function route(backY){
   const h=currentRoute||urlRoute()||"current";
   let html, nav=h;
@@ -1954,6 +1964,7 @@ function route(backY){
   setTones();
   splitCardTitles();
   fitNames();
+  fitPoster(); app.querySelector(".sale-poster img")?.addEventListener("load",fitPoster,{once:true});
   linkify(document);
   setMeta(h);
   const r=currentRoute||urlRoute();
