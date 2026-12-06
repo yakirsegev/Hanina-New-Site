@@ -490,7 +490,11 @@ footer.site{font-size:14px}
 @media (min-width:900px){.sale-body{grid-template-columns:minmax(0,1fr) minmax(0,462px);gap:64px}}
 .sale-poster{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:100%}
 .sale-poster img{display:block;width:100%;height:auto}
-@media (min-width:900px){.sale-poster{grid-column:2;grid-row:1}.sale-info{grid-column:1;grid-row:1}}
+@media (min-width:900px){.sale-side{grid-column:2;grid-row:1}.sale-info{grid-column:1;grid-row:1}}
+.sale-box{margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+.sale-box img{display:block;width:100%;height:auto;margin-bottom:18px}
+.sale-box-h{font-size:22px;line-height:1.3;margin:0 0 10px}
+.sale-box p{margin:0;font-size:17px;line-height:1.55}
 .sale-rows{margin:0 0 36px;display:grid;gap:14px;font-size:18px;line-height:1.45}
 .sale-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:12px}
 .sale-row dt{font-family:var(--mono);font-size:14px;color:var(--muted);padding-top:3px}
@@ -501,7 +505,7 @@ footer.site{font-size:14px}
 @media (min-width:1100px){.sale-names{columns:4}}
 .sale-names li{break-inside:avoid}
 .sale-names .nm{white-space:nowrap}
-@media (max-width:640px){.hero-head .sale-sub{order:3;font-size:17px;margin-top:6px}.sale-poster{order:-1}.sale-body{gap:28px;margin-top:4px}}
+@media (max-width:640px){.hero-head .sale-sub{order:3;font-size:17px;margin-top:6px}.sale-side{order:-1}.sale-body{gap:28px;margin-top:4px}}
 </style>
 </head>
 <body>
@@ -580,6 +584,9 @@ const SITE = {
     payment: "התשלום באשראי או במזומן",
     count: "90 אמנים ואמניות",
     poster: "img/sale-2026.jpg",
+    box: {title: "חדש! פרויקט הקופסה הסודית! האם תצליחו לזהות?",
+          text: "יצירות אמנות בקופסאות קרטון ללא ציון שם האמנים, במחיר של 200 ש״ח | היצירות חתומות בגב הקופסה",
+          img: ""},   // box photo — add the path here, e.g. "img/sale-box.jpg"
     works: [{img:"img/sale-2026.jpg", title:"תערוכת מכירה Hanina Sale · 10–12.12, 17–19.12.2026"}],
     artists: ["אוסקר אבוש","ורד אהרונוביץ","מיכל אורגיל","יערה אורן","אלחנדרה אוקרט","ציקי אייזנברג","זהר אלף","כרמית אסטגי דבורה","דליה חי אקו","עדי ארגוב","אליהו אריק בוקובזה","לירון בורלא","פנינה ביגץ","נטע בכרך","דניאל מנו בלה","צבי בן ארץ","רותי בן יעקב","אילת בן פורת","טובית בסירטמן","עירית בראל בסן","אורית ברטיני שביט","אדו גולדפרב","אנדרס גורביץ","יפעת גלעדי","שירה גפשטיין",
       "עדי גרף","אורנה דגני","בת שבע האס","עדי ט. הופמן","רקפת וינר עומר","מיטל וייסמן","ראומה זוהר חיות","נטליה זורבובה","דליה זרחיה","בלה חבצקין","עדן חלפון","הילה חסידים","אבי יאיר","מיכאל יגודין","חנה יגר","אוסנת יהלי-סרבגילי","שי יחזקאלי","אתי יעקבי","עינת יערי","אורית ישי","רעות ישעיהו","ענבל מארי כהן","ללי כץ","אילן כרמי","גילי לב ארי",
@@ -1659,7 +1666,10 @@ function saleView(x){
         <h2 class="sale-h">${esc(x.count)}</h2>
         <ul class="sale-names">${x.artists.map(n=>`<li>${nmSpan(n)}</li>`).join("")}</ul>
       </div>
-      <button class="zoom sale-poster" data-zoom="0" aria-label="הגדלת ההזמנה"><img src="${esc(x.poster)}" alt="${esc(x.title+" "+x.titleEn+" – "+x.subtitle+", "+x.datesText)}"></button>
+      <div class="sale-side">
+        <button class="zoom sale-poster" data-zoom="0" aria-label="הגדלת ההזמנה"><img src="${esc(x.poster)}" alt="${esc(x.title+" "+x.titleEn+" – "+x.subtitle+", "+x.datesText)}"></button>
+        ${x.box?`<div class="sale-box">${x.box.img?`<img src="${esc(x.box.img)}" alt="${esc(x.box.title)}" loading="lazy">`:""}<h2 class="sale-box-h">${esc(x.box.title)}</h2><p>${esc(x.box.text)}</p></div>`:""}
+      </div>
     </div>
   </section>`;
 }
@@ -1938,16 +1948,6 @@ function fitNames(){
 }
 addEventListener("resize",()=>{clearTimeout(fitNames.t);fitNames.t=setTimeout(fitNames,150)});
 if(document.fonts) document.fonts.ready.then(()=>fitNames());
-// Sale page (desktop): size the poster so its bottom lines up with the end of the artist-name list
-function fitPoster(){
-  const body=app.querySelector(".sale-body"); if(!body) return;
-  const info=body.querySelector(".sale-info"), img=body.querySelector(".sale-poster img");
-  if(innerWidth<900||!img.naturalWidth){body.style.gridTemplateColumns="";return}
-  const r=img.naturalWidth/img.naturalHeight, max=body.clientWidth*0.5;
-  for(let i=0;i<4;i++){const w=Math.min(max,Math.round(info.offsetHeight*r)); body.style.gridTemplateColumns=`minmax(0,1fr) ${w}px`;}
-}
-addEventListener("resize",()=>{clearTimeout(fitPoster.t);fitPoster.t=setTimeout(fitPoster,150)});
-if(document.fonts) document.fonts.ready.then(()=>fitPoster());
 function route(backY){
   const h=currentRoute||urlRoute()||"current";
   let html, nav=h;
@@ -1964,7 +1964,6 @@ function route(backY){
   setTones();
   splitCardTitles();
   fitNames();
-  fitPoster(); app.querySelector(".sale-poster img")?.addEventListener("load",fitPoster,{once:true});
   linkify(document);
   setMeta(h);
   const r=currentRoute||urlRoute();
