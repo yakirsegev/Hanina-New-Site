@@ -579,6 +579,7 @@ const SITE = {
     weekends: ["10–12.12.2026", "17–19.12.2026"],
     opening: "יום חמישי, 10.12.26, בשעה 18:00",
     days: "חמישי–שישי–שבת",
+    hours: [["חמישי","18:00–21:00"], ["שישי–שבת","10:00–14:00"]],
     prices: "200–3,000 ₪",
     address: "שביל המפעל 5, קומה 4, תל אביב",
     payment: "התשלום באשראי או במזומן",
@@ -1659,6 +1660,7 @@ function saleView(x){
         <dl class="sale-rows">
           ${x.opening?row("פתיחה",esc(x.opening)):""}
           ${row("מתי",`${esc(x.days)}<br>${x.weekends.map(w=>`<bdi>${esc(w)}</bdi>`).join("<br>")}`)}
+          ${x.hours?row("שעות",x.hours.map(([d,t])=>`${esc(d)} <bdi dir="ltr">${esc(t)}</bdi>`).join("<br>")):""}
           ${row("מחירים",`<bdi>${esc(x.prices)}</bdi>`)}
           ${row("איפה",esc(x.address))}
           ${row("תשלום",esc(x.payment.replace(/^התשלום /,"")))}
