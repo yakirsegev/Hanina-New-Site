@@ -586,7 +586,7 @@ const SITE = {
     count: "90 אמנים ואמניות",
     poster: "img/sale-2026.jpg",
     box: {title: "חדש! פרויקט הקופסה הסודית! האם תצליחו לזהות?",
-          text: "יצירות אמנות בקופסאות קרטון ללא ציון שם האמנים, במחיר של 200 ש״ח | היצירות חתומות בגב הקופסה",
+          text: "יצירות אמנות בקופסאות קרטון ללא ציון שם האמנים,\nבמחיר של 200 ש״ח | היצירות חתומות בגב הקופסה",
           img: "img/sale-box.jpg"},
     works: [{img:"img/sale-2026.jpg", title:"תערוכת מכירה Hanina Sale · 10–12.12, 17–19.12.2026"}],
     artists: ["אוסקר אבוש","ורד אהרונוביץ","מיכל אורגיל","יערה אורן","אלחנדרה אוקרט","ציקי אייזנברג","זהר אלף","כרמית אסטגי דבורה","דליה חי אקו","עדי ארגוב","אליהו אריק בוקובזה","לירון בורלא","פנינה ביגץ","נטע בכרך","דניאל מנו בלה","צבי בן ארץ","רותי בן יעקב","אילת בן פורת","טובית בסירטמן","עירית בראל בסן","אורית ברטיני שביט","אדו גולדפרב","אנדרס גורביץ","יפעת גלעדי","שירה גפשטיין",
@@ -1670,7 +1670,7 @@ function saleView(x){
       </div>
       <div class="sale-side">
         <button class="zoom sale-poster" data-zoom="0" aria-label="הגדלת ההזמנה"><img src="${esc(x.poster)}" alt="${esc(x.title+" "+x.titleEn+" – "+x.subtitle+", "+x.datesText)}"></button>
-        ${x.box?`<div class="sale-box">${x.box.img?`<img src="${esc(x.box.img)}" alt="${esc(x.box.title)}" loading="lazy">`:""}<h2 class="sale-box-h">${esc(x.box.title)}</h2><p>${esc(x.box.text)}</p></div>`:""}
+        ${x.box?`<div class="sale-box">${x.box.img?`<img src="${esc(x.box.img)}" alt="${esc(x.box.title)}" loading="lazy">`:""}<h2 class="sale-box-h">${esc(x.box.title)}</h2><p>${esc(x.box.text).replace(/\n/g,"<br>")}</p></div>`:""}
       </div>
     </div>
   </section>`;
