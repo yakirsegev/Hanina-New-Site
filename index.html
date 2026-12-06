@@ -495,6 +495,7 @@ footer.site{font-size:14px}
 .sale-box img{display:block;width:100%;height:auto;margin-bottom:18px}
 .sale-box-h{font-size:22px;line-height:1.3;margin:0 0 10px}
 .sale-box p{margin:0;font-size:17px;line-height:1.55}
+@media (max-width:640px){.sale-box .desk-br{display:none}}
 .sale-rows{margin:0 0 36px;display:grid;gap:14px;font-size:18px;line-height:1.45}
 .sale-row{display:grid;grid-template-columns:90px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:12px}
 .sale-row dt{font-family:var(--mono);font-size:14px;color:var(--muted);padding-top:3px}
@@ -1670,7 +1671,7 @@ function saleView(x){
       </div>
       <div class="sale-side">
         <button class="zoom sale-poster" data-zoom="0" aria-label="הגדלת ההזמנה"><img src="${esc(x.poster)}" alt="${esc(x.title+" "+x.titleEn+" – "+x.subtitle+", "+x.datesText)}"></button>
-        ${x.box?`<div class="sale-box">${x.box.img?`<img src="${esc(x.box.img)}" alt="${esc(x.box.title)}" loading="lazy">`:""}<h2 class="sale-box-h">${esc(x.box.title)}</h2><p>${esc(x.box.text).replace(/\n/g,"<br>")}</p></div>`:""}
+        ${x.box?`<div class="sale-box">${x.box.img?`<img src="${esc(x.box.img)}" alt="${esc(x.box.title)}" loading="lazy">`:""}<h2 class="sale-box-h">${esc(x.box.title)}</h2><p>${esc(x.box.text).replace(/\n/g," <br class=\"desk-br\">")}</p></div>`:""}
       </div>
     </div>
   </section>`;
