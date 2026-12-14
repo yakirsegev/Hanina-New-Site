@@ -1,0 +1,6 @@
+# Before each deploy, write a copy of the page for every exhibition, artist and
+# section, so that links shared on Facebook/WhatsApp show that page's own title,
+# description and picture. See tools/build-share-pages.mjs.
+[build]
+  publish = "."
+  command = "node tools/build-share-pages.mjs"

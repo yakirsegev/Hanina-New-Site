@@ -1,0 +1,9 @@
+# Written at deploy time by tools/build-share-pages.mjs; not kept in the repository
+/about/
+/archive/
+/artists/
+/contact/
+/exhibitions/
+/now/
+/press/
+/shop/
