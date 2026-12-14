@@ -3,7 +3,8 @@
 // Facebook, WhatsApp and the like do not run the page's script, so they only
 // ever saw the home page's title and picture. This script writes a copy of
 // index.html for each exhibition, artist and section, with that page's own
-// title, description and picture in the <head>. The page itself is unchanged.
+// title and description in the <head>; the picture stays the gallery logo
+// (og-image.png) on every page. The page itself is unchanged.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -71,13 +72,12 @@ for (const x of SITE.archive || []) {
   const title = x.title + (ar ? " – " + ar : "") + " | גלריה חנינא";
   const tx = (x.text && x.text[0]) || "";
   const desc = tx ? tx.replace(/\s+/g, " ").slice(0, 150) + "…" : "תערוכה בגלריה חנינא" + (ar ? ": " + ar : "");
-  out.push(page(`/exhibitions/${x.id}/`, title, desc, exists(x.img) ? x.img : null));
+  out.push(page(`/exhibitions/${x.id}/`, title, desc, null));
 }
 for (const a of SITE.artists || []) {
   const title = a.name + " – " + a.nameEn + " | גלריה חנינא";
   const desc = a.name + " (" + a.nameEn + "), אמן/ית בגלריה חנינא – מקום לאמנות עכשווית, תל אביב: עבודות וקורות חיים.";
-  const img = [a.img, a.portrait].find(exists) || null;
-  out.push(page(`/artists/${slugOf(a)}/`, title, desc, img));
+  out.push(page(`/artists/${slugOf(a)}/`, title, desc, null));
 }
 for (const [k, t] of Object.entries(PAGE_TITLES)) out.push(page(`/${k}/`, t + " | גלריה חנינא", DEFAULT_DESC, null));
 console.log(`share pages written: ${out.length}`);
