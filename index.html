@@ -146,6 +146,7 @@ h2{font-size:28px;line-height:1.2}
 .hero.is-current .hl-date{position:relative}
 @media (min-width:641px){.hero.is-current .hero-line{font-size:clamp(30px,3.4vw,46px);line-height:1.15}}
 @media (min-width:641px){.hero.is-current .hero-artist{position:relative;top:1px}}
+@media (min-width:641px){.hero.is-current .hero-curator{margin-inline-start:0;text-align:right}} /* Desktop home: curators on the right */
 @media (min-width:641px){.hero.is-current .hl-en,.hero.is-current .hero-artist bdi[lang="en"],.hero.is-current .hero-curator bdi[lang="en"]{font-size:calc(1em - 2px)}}
 .now-tag{position:absolute;left:0;bottom:100%;margin-bottom:20px;display:flex;gap:16px;color:#e3262f;font-size:15px;line-height:1.2;letter-spacing:.01em}
 @media (max-width:640px){.now-tag{display:none}}
@@ -593,7 +594,7 @@ const SITE = {
     title: "התמקמות מחדש",
     titleEn: "Re-Location",
     artists: ["אוסקר אבוש","ורד אהרונוביץ","ציקי אייזנברג","שירה גפשטיין","ראומה זוהר חיות","עדן חלפון","נמרוד נשרי","שני סאסי","שיראל ספרא","ענבר פרים","רועי קורן","שובל קלושינר","שירה ריימן","יקיר שגב"],
-    artistsBreak: 8,  // desktop: the names after the 8th (Shani Sasi) start a new line
+    artistsBreak: 7,  // desktop: the names after the 7th (Nimrod Nishri) start a new line
     artistsEn: ["Oscar Abosh","Vered Aharonovitch","Tziki Eisenberg","Shira Gepstein","Reuma Zoher Chayot","Eden Halfon","Nimrod Nishri","Shani Sasi","Shirel Safra","Inbar Frim","Roey Koren","Shoval Kalushiner","Shira Reiman","Yakir Segev"],
     curator: "שני סאסי, ציקי אייזנברג, שיראל ספרא",
     curatorEn: "Shani Sasi, Tziki Eisenberg, Shirel Safra",
