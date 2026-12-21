@@ -131,6 +131,9 @@ h2{font-size:28px;line-height:1.2}
 
 /* Current exhibition */
 .hero{display:grid;gap:24px}
+@media (max-width:640px){.hero.is-current .to-now{order:-1}} /* Mobile home: the banner comes before the title and names */
+/* A slide with a phone version (imgM) shows it whole, at its own proportions */
+@media (max-width:640px),(min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse) and (orientation:portrait){body .slider .ph.wide.has-m{aspect-ratio:auto;height:auto}body .slider .ph.has-m img{height:auto}}
 .hero-line{font-size:clamp(24px,2.6vw,34px);line-height:1.25;font-weight:500}
 .hero-head{display:grid;gap:12px}
 .hero-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 32px}
@@ -594,7 +597,7 @@ const SITE = {
     opening: "פתיחה: יום חמישי, 7.1.27, בשעה 20:00",
     openingEn: "Opening: Thu. 7.1.27, 20:00",
     img: "img/x-relocation.jpg",
-    slides: [{img:"img/x-relocation-wide.jpg", imgM:"img/x-relocation-wide-m.jpg", label:""}], slidesOnly: true,
+    slides: [{img:"img/x-relocation-wide.jpg", imgM:"img/x-relocation.jpg", label:""}], slidesOnly: true,
     text: ["פתיחה: יום חמישי, 7.1.27, בשעה 20:00"],
     textEn: ["Opening: Thursday, 7.1.27, 20:00"],
     works: [
@@ -1614,7 +1617,7 @@ function textsBlock(x,always){
 /* A slide may carry `imgM`: a 4:3 version shown on phones and portrait tablets */
 function mobPic(sl,html){
   if(!sl.imgM) return html;
-  return html.replace(/<img ([^>]*)>/,`<picture><source media="(max-width:640px), (min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse) and (orientation:portrait)" srcset="${esc(sl.imgM)}"><img $1></picture>`);
+  return html.replace('class="ph ','class="ph has-m ').replace(/<img ([^>]*)>/,`<picture><source media="(max-width:640px), (min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse) and (orientation:portrait)" srcset="${esc(sl.imgM)}"><img $1></picture>`);
 }
 function slider(slides){
   return `<div class="slider" data-slider>
