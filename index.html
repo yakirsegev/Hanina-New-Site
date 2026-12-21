@@ -596,6 +596,7 @@ const SITE = {
     artists: ["אוסקר אבוש","ורד אהרונוביץ","ציקי אייזנברג","שירה גפשטיין","ראומה זוהר חיות","עדן חלפון","נמרוד נשרי","שני סאסי","שיראל ספרא","ענבר פרים","רועי קורן","שובל קלושינר","שירה ריימן","יקיר שגב"],
     artistsBreak: 7,  // desktop: the names after the 7th (Nimrod Nishri) start a new line
     artistsBreakEn: 6,  // English line: break after Eden Halfon
+    noHoverNames: true,  // temporary: no artist-names overlay when hovering the poster
     artistsEn: ["Oscar Abosh","Vered Aharonovitch","Tziki Eisenberg","Shira Gepstein","Reuma Zoher Chayot","Eden Halfon","Nimrod Nishri","Shani Sasi","Shirel Safra","Inbar Frim","Roey Koren","Shoval Kalushiner","Shira Reiman","Yakir Segev"],
     curator: "שני סאסי, ציקי אייזנברג, שיראל ספרא",
     curatorEn: "Shani Sasi, Tziki Eisenberg, Shirel Safra",
@@ -1657,7 +1658,7 @@ function exhibitionView(x,isCurrent,detail){
   </section>
   ${detail?`<div class="split split-before">${textsBlock(x,true)}</div>`:""}
   ${home?"":`<div class="gallery${isCurrent?" fill two natural":""}">
-    ${(()=>{let k=0;return (x.works||Array.from({length:4},()=>({img:"",caption:""}))).map(w=>{const z=w.img?`<button class="zoom" data-zoom="${k++}" aria-label="הגדלת תמונה">${ph(w.img,"","land")}${isCurrent?`<span class="hover-name" aria-hidden="true"><span>${esc(x.artists.join(", "))}</span>${x.artistsEn?`<bdi dir="ltr" lang="en">${esc(x.artistsEn.join(", "))}</bdi>`:""}</span>`:""}</button>`:ph(w.img,"","land");return `<figure class="work">${z}${w.caption?`<figcaption>${esc(w.caption)}</figcaption>`:""}</figure>`}).join("")})()}
+    ${(()=>{let k=0;return (x.works||Array.from({length:4},()=>({img:"",caption:""}))).map(w=>{const z=w.img?`<button class="zoom" data-zoom="${k++}" aria-label="הגדלת תמונה">${ph(w.img,"","land")}${isCurrent&&!x.noHoverNames?`<span class="hover-name" aria-hidden="true"><span>${esc(x.artists.join(", "))}</span>${x.artistsEn?`<bdi dir="ltr" lang="en">${esc(x.artistsEn.join(", "))}</bdi>`:""}</span>`:""}</button>`:ph(w.img,"","land");return `<figure class="work">${z}${w.caption?`<figcaption>${esc(w.caption)}</figcaption>`:""}</figure>`}).join("")})()}
   </div>
   ${detail?"":`<div class="split split-after">${textsBlock(x)}</div>`}`}`;
 }
