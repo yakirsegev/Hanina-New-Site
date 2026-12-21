@@ -313,6 +313,8 @@ h1.page-title{cursor:pointer}
 /* Footer: city on its own line on desktop, appended to the address line on mobile */
 .city-m{display:none}
 @media (max-width:640px){br.d-br{display:none}}
+/* iPad: artist names run on with no forced line break, as on phones */
+@media (min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse){br.d-br{display:none}.hero-artist .nm,.hero-curator .nm{white-space:nowrap}}
 @media (max-width:640px){footer.site .city-m{display:inline}footer.site .city-d{display:none}}
 /* Mobile footer: no grey text */
 @media (max-width:640px){
@@ -626,13 +628,13 @@ const SITE = {
       {img:"img/x-relocation-vered1.jpg", w:925, h:1600, artist:"ורד אהרונוביץ", caption:"ורד אהרונוביץ"},
       {img:"img/x-relocation-inbar3.jpg", w:1600, h:1200, artist:"ענבר פרים", caption:"ענבר פרים"},
       {img:"img/x-relocation-tziki1.jpg", w:1200, h:1600, artist:"ציקי אייזנברג", caption:"ציקי אייזנברג"},
-      {img:"img/x-relocation-reuma1.jpg", w:1206, h:1001, artist:"ראומה זוהר חיות", caption:"ראומה זוהר חיות, עיתוק 1"},
+      {img:"img/x-relocation-reuma1.jpg", w:1206, h:916, artist:"ראומה זוהר חיות", caption:"ראומה זוהר חיות, עיתוק 1"},
       {img:"img/x-relocation-yakir1.jpg", w:1600, h:1030, artist:"יקיר שגב", caption:"יקיר שגב"},
       {img:"img/x-relocation-nimrod3.jpg", w:1600, h:1055, artist:"נמרוד נשרי", caption:"נמרוד נשרי, טריפטיכון: שלווה, פחד, נטישה"},
       {img:"img/x-relocation-shoval1.jpg", w:896, h:1200, artist:"שובל קלושינר", caption:"שובל קלושינר"},
       {img:"img/x-relocation-oscar1.jpg", w:1066, h:1600, artist:"אוסקר אבוש", caption:"אוסקר אבוש"},
       {img:"img/x-relocation-inbar5.jpg", w:1200, h:1600, artist:"ענבר פרים", caption:"ענבר פרים"},
-      {img:"img/x-relocation-reuma2.jpg", w:1206, h:978, artist:"ראומה זוהר חיות", caption:"ראומה זוהר חיות, עיתוק 2"},
+      {img:"img/x-relocation-reuma2.jpg", w:1206, h:916, artist:"ראומה זוהר חיות", caption:"ראומה זוהר חיות, עיתוק 2"},
       {img:"img/x-relocation-shirel1.jpg", w:1600, h:1200, artist:"שיראל ספרא", caption:"שיראל ספרא"},
       {img:"img/x-relocation-eden1.jpg", w:1600, h:1067, artist:"עדן חלפון", caption:"עדן חלפון"},
       {img:"img/x-relocation-shoval4.jpg", w:1200, h:1600, artist:"שובל קלושינר", caption:"שובל קלושינר"},
