@@ -315,7 +315,7 @@ h1.page-title{cursor:pointer}
 @media (max-width:640px){br.d-br{display:none}}
 br.t-br{display:none}
 /* iPad: no desktop line breaks in the artist names; only the iPad one (artistsBreakTab) */
-@media (min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse){br.d-br{display:none}br.t-br{display:inline}.hero-artist .nm,.hero-curator .nm{white-space:nowrap}}
+@media (min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse){br.d-br{display:none}br.t-br{display:inline}.t-keep{white-space:nowrap}.hero-artist .nm,.hero-curator .nm{white-space:nowrap}}
 @media (max-width:640px){footer.site .city-m{display:inline}footer.site .city-d{display:none}}
 /* Mobile footer: no grey text */
 @media (max-width:640px){
@@ -1701,7 +1701,8 @@ function exhibitionView(x,isCurrent,detail){
 /* Artist names are never split across lines on mobile; names listed here may break only at "|" (e.g. double surnames) */
 const NAME_BREAKS={"יעל ורטהיים סואן":"יעל ורטהיים|סואן","Yael Wertheim Suan":"Yael Wertheim|Suan","ראומה זוהר חיות":"ראומה זוהר|חיות","Reuma Zoher Chayot":"Reuma Zoher|Chayot","חגית אונמני רובינשטיין":"חגית אונמני|רובינשטיין","Hagit Onmani Rubinstein":"Hagit Onmani|Rubinstein"};
 /* Name list; with `brk`, a desktop-only line break after that many names */
-function nmList(a,brk,tab){return a.map((n,i)=>nmSpan(n)+(i<a.length-1?","+(brk&&i===brk-1?`<br class="d-br">`:"")+(tab&&i===tab-1?`<br class="t-br">`:"")+" ":"")).join("")}
+// tab: iPad line break after that many names; there the last three names also stay together, so no name is left alone on a line
+function nmList(a,brk,tab){return a.map((n,i)=>(tab&&i===a.length-3?`<span class="t-keep">`:"")+nmSpan(n)+(i<a.length-1?","+(brk&&i===brk-1?`<br class="d-br">`:"")+(tab&&i===tab-1?`<br class="t-br">`:"")+" ":"")).join("")+(tab&&a.length>2?"</span>":"")}
 function nmSpan(n){return (NAME_BREAKS[n]||n).split("|").map(p=>`<span class="nm">${esc(p)}</span>`).join(" ")}
 // Sale exhibition (opening page): same head as the exhibition template, then details + the poster
 function saleView(x){
