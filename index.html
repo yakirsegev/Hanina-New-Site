@@ -270,11 +270,14 @@ h1.page-title{cursor:pointer}
 /* Current exhibition: artist name on hover, colour picked against the image */
 .gallery.fill .zoom{position:relative}
 .hover-name{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;padding:12px;font-size:clamp(16px,1.6vw,20px);line-height:1.3;color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
-.zoom[data-tone="light"] .hover-name{color:#000}
+.hover-name{text-shadow:0 0 3px rgba(0,0,0,.75),0 0 12px rgba(0,0,0,.6)}
+.zoom[data-tone="light"] .hover-name{color:#000;text-shadow:0 0 3px rgba(255,255,255,.85),0 0 12px rgba(255,255,255,.7)}
 @media (min-width:641px){.hover-name{font-size:clamp(14px,1.3vw,17px)}}
 .zoom:hover .hover-name,.zoom:focus-visible .hover-name{opacity:1}
 .gallery.fill .zoom:hover .ph{opacity:1}
 @media (hover:none){.hover-name{display:none}}
+/* Group show: the artist's name shows on hover; touch screens, with no hover, get it under the image */
+@media (hover:hover){.by-name{display:none}}
 
 /* Mobile: exhibition texts fold behind a button */
 .texts-toggle{display:none}
@@ -600,7 +603,6 @@ const SITE = {
     artists: ["אוסקר אבוש","ורד אהרונוביץ","ציקי אייזנברג","שירה גפשטיין","ראומה זוהר חיות","עדן חלפון","נמרוד נשרי","שני סאסי","שיראל ספרא","ענבר פרים","רועי קורן","שובל קלושינר","שירה ריימן","יקיר שגב"],
     artistsBreak: 7,  // desktop: the names after the 7th (Nimrod Nishri) start a new line
     artistsBreakEn: 6,  // English line: break after Eden Halfon
-    noHoverNames: true,  // temporary: no artist-names overlay when hovering the poster
     artistsEn: ["Oscar Abosh","Vered Aharonovitch","Tziki Eisenberg","Shira Gepstein","Reuma Zoher Chayot","Eden Halfon","Nimrod Nishri","Shani Sasi","Shirel Safra","Inbar Frim","Roey Koren","Shoval Kalushiner","Shira Reiman","Yakir Segev"],
     curator: "שני סאסי, ציקי אייזנברג, שיראל ספרא",
     curatorEn: "Shani Sasi, Tziki Eisenberg, Shirel Safra",
@@ -610,40 +612,34 @@ const SITE = {
     openingEn: "Opening: Thu. 7.1.27, 20:00",
     img: "img/x-relocation.jpg",
     slides: [{img:"img/x-relocation-wide.jpg", imgM:"img/x-relocation.jpg", label:""}], slidesOnly: true,
-    text: ["פתיחה: יום חמישי, 7.1.27, בשעה 20:00"],
-    textEn: ["Opening: Thursday, 7.1.27, 20:00"],
+    text: [], textEn: [],  // no exhibition text yet; the text row appears once these are filled
     works: [
-      {img:"img/x-relocation-shani1.jpg", w:1600, h:1577, caption:"שני סאסי, שם (חלק 1), תצריב, 2026"},
-      {img:"img/x-relocation-eden6.jpg", w:1600, h:1067, caption:"עדן חלפון"},
-      {img:"img/x-relocation-vered1.jpg", w:925, h:1600, caption:"ורד אהרונוביץ"},
-      {img:"img/x-relocation-inbar3.jpg", w:1600, h:1200, caption:"ענבר פרים"},
-      {img:"img/x-relocation-tziki1.jpg", w:1200, h:1600, caption:"ציקי אייזנברג"},
-      {img:"img/x-relocation-reuma1.jpg", w:1206, h:1001, caption:"ראומה זוהר חיות, עיתוק 1"},
-      {img:"img/x-relocation-yakir1.jpg", w:1600, h:1030, caption:"יקיר שגב"},
-      {img:"img/x-relocation-nimrod3.jpg", w:1600, h:1055, caption:"נמרוד נשרי, טריפטיכון: שלווה, פחד, נטישה"},
-      {img:"img/x-relocation-shoval1.jpg", w:896, h:1200, caption:"שובל קלושינר"},
-      {img:"img/x-relocation-inbar1.jpg", w:1200, h:1600, caption:"ענבר פרים"},
-      {img:"img/x-relocation-oscar1.jpg", w:1066, h:1600, caption:"אוסקר אבוש"},
-      {img:"img/x-relocation-reiman1.jpg", w:1200, h:1600, caption:"שירה ריימן, צלע 1"},
-      {img:"img/x-relocation-nimrod2.jpg", w:493, h:363, caption:"נמרוד נשרי, האחזות"},
-      {img:"img/x-relocation-inbar5.jpg", w:1200, h:1600, caption:"ענבר פרים"},
-      {img:"img/x-relocation-reuma2.jpg", w:1206, h:978, caption:"ראומה זוהר חיות, עיתוק 2"},
-      {img:"img/x-relocation-shirel1.jpg", w:1600, h:1200, caption:"שיראל ספרא"},
-      {img:"img/x-relocation-eden1.jpg", w:1600, h:1067, caption:"עדן חלפון"},
-      {img:"img/x-relocation-shoval4.jpg", w:1200, h:1600, caption:"שובל קלושינר"},
-      {img:"img/x-relocation-nimrod1.jpg", w:1600, h:764, caption:"נמרוד נשרי, בכיה לדורות"},
-      {img:"img/x-relocation-vered2.jpg", w:925, h:1600, caption:"ורד אהרונוביץ"},
-      {img:"img/x-relocation-inbar4.jpg", w:1600, h:1200, caption:"ענבר פרים"},
-      {img:"img/x-relocation-yakir2.jpg", w:1600, h:1030, caption:"יקיר שגב"},
-      {img:"img/x-relocation-shani2.jpg", w:1259, h:1600, caption:"שני סאסי, שם (חלק 2), תצריב, 2026"},
-      {img:"img/x-relocation-shoval2.jpg", w:1200, h:1600, caption:"שובל קלושינר"},
-      {img:"img/x-relocation-inbar2.jpg", w:1200, h:1600, caption:"ענבר פרים"},
-      {img:"img/x-relocation-reuma3.jpg", w:1536, h:1024, caption:"ראומה זוהר חיות, עיתוק 3"},
-      {img:"img/x-relocation-nimrod4.jpg", w:527, h:369, caption:"נמרוד נשרי, שמחה ופחד"},
-      {img:"img/x-relocation-inbar6.jpg", w:1200, h:1600, caption:"ענבר פרים"},
-      {img:"img/x-relocation-reiman2.jpg", w:1200, h:1600, caption:"שירה ריימן, צלע 2"},
-      {img:"img/x-relocation-eden10.jpg", w:1600, h:1067, caption:"עדן חלפון"},
-      {img:"img/x-relocation-shoval3.jpg", w:1200, h:1600, caption:"שובל קלושינר"}
+      {img:"img/x-relocation-shani1.jpg", w:1600, h:1577, artist:"שני סאסי", caption:"שני סאסי, שם (חלק 1), תצריב, 2026"},
+      {img:"img/x-relocation-eden6.jpg", w:1600, h:1067, artist:"עדן חלפון", caption:"עדן חלפון"},
+      {img:"img/x-relocation-vered1.jpg", w:925, h:1600, artist:"ורד אהרונוביץ", caption:"ורד אהרונוביץ"},
+      {img:"img/x-relocation-inbar3.jpg", w:1600, h:1200, artist:"ענבר פרים", caption:"ענבר פרים"},
+      {img:"img/x-relocation-tziki1.jpg", w:1200, h:1600, artist:"ציקי אייזנברג", caption:"ציקי אייזנברג"},
+      {img:"img/x-relocation-reuma1.jpg", w:1206, h:1001, artist:"ראומה זוהר חיות", caption:"ראומה זוהר חיות, עיתוק 1"},
+      {img:"img/x-relocation-yakir1.jpg", w:1600, h:1030, artist:"יקיר שגב", caption:"יקיר שגב"},
+      {img:"img/x-relocation-nimrod3.jpg", w:1600, h:1055, artist:"נמרוד נשרי", caption:"נמרוד נשרי, טריפטיכון: שלווה, פחד, נטישה"},
+      {img:"img/x-relocation-shoval1.jpg", w:896, h:1200, artist:"שובל קלושינר", caption:"שובל קלושינר"},
+      {img:"img/x-relocation-oscar1.jpg", w:1066, h:1600, artist:"אוסקר אבוש", caption:"אוסקר אבוש"},
+      {img:"img/x-relocation-inbar5.jpg", w:1200, h:1600, artist:"ענבר פרים", caption:"ענבר פרים"},
+      {img:"img/x-relocation-reuma2.jpg", w:1206, h:978, artist:"ראומה זוהר חיות", caption:"ראומה זוהר חיות, עיתוק 2"},
+      {img:"img/x-relocation-shirel1.jpg", w:1600, h:1200, artist:"שיראל ספרא", caption:"שיראל ספרא"},
+      {img:"img/x-relocation-eden1.jpg", w:1600, h:1067, artist:"עדן חלפון", caption:"עדן חלפון"},
+      {img:"img/x-relocation-shoval4.jpg", w:1200, h:1600, artist:"שובל קלושינר", caption:"שובל קלושינר"},
+      {img:"img/x-relocation-nimrod1.jpg", w:1600, h:764, artist:"נמרוד נשרי", caption:"נמרוד נשרי, בכיה לדורות"},
+      {img:"img/x-relocation-vered2.jpg", w:925, h:1600, artist:"ורד אהרונוביץ", caption:"ורד אהרונוביץ"},
+      {img:"img/x-relocation-inbar4.jpg", w:1600, h:1200, artist:"ענבר פרים", caption:"ענבר פרים"},
+      {img:"img/x-relocation-yakir2.jpg", w:1600, h:1030, artist:"יקיר שגב", caption:"יקיר שגב"},
+      {img:"img/x-relocation-shani2.jpg", w:1259, h:1600, artist:"שני סאסי", caption:"שני סאסי, שם (חלק 2), תצריב, 2026"},
+      {img:"img/x-relocation-shoval2.jpg", w:1200, h:1600, artist:"שובל קלושינר", caption:"שובל קלושינר"},
+      {img:"img/x-relocation-reuma3.jpg", w:1536, h:1024, artist:"ראומה זוהר חיות", caption:"ראומה זוהר חיות, עיתוק 3"},
+      {img:"img/x-relocation-inbar6.jpg", w:1200, h:1600, artist:"ענבר פרים", caption:"ענבר פרים"},
+      {img:"img/x-relocation-reiman2.jpg", w:1200, h:1600, artist:"שירה ריימן", caption:"שירה ריימן, צלע 2"},
+      {img:"img/x-relocation-eden10.jpg", w:1600, h:1067, artist:"עדן חלפון", caption:"עדן חלפון"},
+      {img:"img/x-relocation-shoval3.jpg", w:1200, h:1600, artist:"שובל קלושינר", caption:"שובל קלושינר"}
     ]
   },
   // Current gallery artists — img: portrait or work image; link: external site (optional, otherwise an artist page opens)
@@ -1692,7 +1688,7 @@ function exhibitionView(x,isCurrent,detail){
   </section>
   ${detail?`<div class="split split-before">${textsBlock(x,true)}</div>`:""}
   ${home?"":`<div class="gallery${isCurrent?" fill two natural":""}">
-    ${(()=>{let k=0;return (x.works||Array.from({length:4},()=>({img:"",caption:""}))).map(w=>{const z=w.img?`<button class="zoom" data-zoom="${k++}" aria-label="הגדלת תמונה">${w.w?ph(w.img,"","land").replace("<img ",`<img width="${w.w}" height="${w.h}" `):ph(w.img,"","land")}${isCurrent&&!x.noHoverNames?`<span class="hover-name" aria-hidden="true"><span>${esc(x.artists.join(", "))}</span>${x.artistsEn?`<bdi dir="ltr" lang="en">${esc(x.artistsEn.join(", "))}</bdi>`:""}</span>`:""}</button>`:ph(w.img,"","land");return `<figure class="work">${z}${w.caption?`<figcaption>${esc(w.caption)}</figcaption>`:""}</figure>`}).join("")})()}
+    ${(()=>{let k=0;return (x.works||Array.from({length:4},()=>({img:"",caption:""}))).map(w=>{const z=w.img?`<button class="zoom" data-zoom="${k++}" aria-label="הגדלת תמונה">${w.w?ph(w.img,"","land").replace("<img ",`<img width="${w.w}" height="${w.h}" `):ph(w.img,"","land")}${isCurrent&&!x.noHoverNames?`<span class="hover-name" aria-hidden="true"><span>${esc(w.artist||x.artists.join(", "))}</span>${x.artistsEn?`<bdi dir="ltr" lang="en">${esc(w.artist?x.artistsEn[x.artists.indexOf(w.artist)]:x.artistsEn.join(", "))}</bdi>`:""}</span>`:""}</button>`:ph(w.img,"","land");return `<figure class="work">${z}${w.artist?`<figcaption class="by-name">${esc(w.artist)}</figcaption>`:w.caption?`<figcaption>${esc(w.caption)}</figcaption>`:""}</figure>`}).join("")})()}
   </div>
   ${detail?"":`<div class="split split-after">${textsBlock(x)}</div>`}`}`;
 }
