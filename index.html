@@ -259,7 +259,9 @@ h1.page-title{cursor:pointer}
 .lb-bar{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:14px;color:var(--muted)}
 .lb-btn{background:none;border:0;font:inherit;color:var(--fg);cursor:pointer;padding:8px}
 .lb-btn:hover{font-weight:500}
-.lb-stage{display:grid;place-items:center;min-height:0}
+.lb-stage{display:grid;place-items:center;min-height:0;position:relative}
+.lightbox{overflow:hidden}
+.lb-side{position:absolute;inset:0;display:grid;place-items:center;min-height:0;pointer-events:none}
 .lb-stage .ph{width:min(100%,1100px);max-height:100%}
 .lb-stage .ph{cursor:zoom-out}
 .lb-cap{text-align:center;font-size:15px;display:flex;flex-direction:column;gap:2px}
@@ -1874,8 +1876,69 @@ function openLightbox(i){
   lb.hidden=false; lb.querySelector("[data-lb=close]").focus();
 }
 function closeLightbox(){ if(lb){lb.hidden=true;} }
+/* PERMANENT TEMPLATE: swipe works in every gallery (current, archive, artists, shop), on phones and iPad. Keep it.
+   Enlarged image, touch screens: the image follows the finger, with its neighbours beside it.
+   Right-to-left: dragging right brings the next image, like the arrow on the left. */
+let lbDrag=null, lbSwiped=0;
+function lbSettle(){ // finish a slide that is still moving
+  const d=lbDrag; if(!d||!d.settling) return;
+  clearTimeout(d.timer); lbDrag=null;
+  if(lb&&!lb.hidden){ if(d.go) openLightbox(d.i+d.go); else {d.sides.forEach(x=>x.remove()); d.cur.style.cssText="";} }
+}
+document.addEventListener("touchstart",e=>{
+  const inStage=!!e.target.closest(".lb-stage");
+  lbSettle();
+  // If finishing the previous slide replaced the touched image, its events no longer reach the document
+  if(!e.target.isConnected){
+    e.target.addEventListener("touchmove",lbTouchMove,{passive:false});
+    e.target.addEventListener("touchend",()=>lbEnd(false)); e.target.addEventListener("touchcancel",()=>lbEnd(true));
+  }
+  if(!lb||lb.hidden||e.touches.length>1||(window.visualViewport&&visualViewport.scale>1.01)){
+    if(lbDrag){lbDrag.sides.forEach(x=>x.remove());lbDrag.cur.style.cssText="";lbDrag=null} // second finger: pinch zoom, not a swipe
+    return;
+  }
+  const st=inStage&&lb.querySelector(".lb-stage"); if(!st||currentWorks().length<2) return;
+  const t=e.touches[0];
+  lbDrag={st,cur:st.querySelector(".ph"),i:+lb.dataset.i,x:t.clientX,y:t.clientY,t:Date.now(),dx:0,on:false,sides:[],w:innerWidth};
+},{passive:true});
+function lbTouchMove(e){
+  const d=lbDrag; if(!d||d.settling||e.touches.length>1) return;
+  const t=e.touches[0], dx=t.clientX-d.x, dy=t.clientY-d.y;
+  if(!d.on){
+    if(Math.abs(dx)<8&&Math.abs(dy)<8) return;
+    if(Math.abs(dx)<=Math.abs(dy)){lbDrag=null;return}
+    d.on=true;
+    const works=currentWorks(), n=works.length;
+    d.sides=[1,-1].map(k=>{
+      const el=document.createElement("div"); el.className="lb-side"; el.setAttribute("aria-hidden","true"); el.dataset.k=k;
+      el.innerHTML=ph(works[(d.i+k+n)%n].img,"","land");
+      el.querySelectorAll("img").forEach(im=>{im.loading="eager"});
+      d.st.appendChild(el); return el;
+    });
+  }
+  if(e.cancelable) e.preventDefault(); d.dx=dx; lbMove(d,dx);
+}
+document.addEventListener("touchmove",lbTouchMove,{passive:false});
+function lbMove(d,dx,ms){
+  [d.cur,...d.sides].forEach(el=>{
+    el.style.transition=ms?`transform ${ms}ms ease-out`:"none";
+    el.style.transform=`translateX(${dx-(+el.dataset.k||0)*d.w}px)`; // next waits on the left, previous on the right
+  });
+}
+function lbEnd(cancel){
+  const d=lbDrag; if(!d||d.settling) return;
+  if(!d.on){lbDrag=null;return}
+  lbSwiped=Date.now();
+  const fast=Math.abs(d.dx)>30&&Math.abs(d.dx)/(Date.now()-d.t)>.4;
+  d.go=!cancel&&(Math.abs(d.dx)>d.w*.2||fast)?(d.dx>0?1:-1):0;
+  const ms=matchMedia("(prefers-reduced-motion:reduce)").matches?0:240;
+  d.settling=true; lbMove(d,d.go*d.w,ms); d.timer=setTimeout(lbSettle,ms+20);
+}
+document.addEventListener("touchend",()=>lbEnd(false),{passive:true});
+document.addEventListener("touchcancel",()=>lbEnd(true),{passive:true});
 document.addEventListener("click",e=>{
   const z=e.target.closest("[data-zoom]"); if(z){openLightbox(+z.dataset.zoom);return}
+  if(lb&&!lb.hidden&&e.target.closest(".lb-stage")&&Date.now()-lbSwiped<400) return; // end of a swipe, not a tap
   if(lb&&!lb.hidden&&e.target.closest(".lb-stage .ph")){closeLightbox();return} // clicking the open image returns to the gallery
   const b=e.target.closest("[data-lb]"); if(!b) return;
   const i=+lb.dataset.i; b.dataset.lb==="close"?closeLightbox():openLightbox(i+(b.dataset.lb==="next"?1:-1));
