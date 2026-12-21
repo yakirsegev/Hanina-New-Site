@@ -313,8 +313,9 @@ h1.page-title{cursor:pointer}
 /* Footer: city on its own line on desktop, appended to the address line on mobile */
 .city-m{display:none}
 @media (max-width:640px){br.d-br{display:none}}
-/* iPad: artist names run on with no forced line break, as on phones */
-@media (min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse){br.d-br{display:none}.hero-artist .nm,.hero-curator .nm{white-space:nowrap}}
+br.t-br{display:none}
+/* iPad: no desktop line breaks in the artist names; only the iPad one (artistsBreakTab) */
+@media (min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse){br.d-br{display:none}br.t-br{display:inline}.hero-artist .nm,.hero-curator .nm{white-space:nowrap}}
 @media (max-width:640px){footer.site .city-m{display:inline}footer.site .city-d{display:none}}
 /* Mobile footer: no grey text */
 @media (max-width:640px){
@@ -611,6 +612,7 @@ const SITE = {
     titleEn: "Re-Location",
     artists: ["אוסקר אבוש","ורד אהרונוביץ","ציקי אייזנברג","שירה גפשטיין","ראומה זוהר חיות","עדן חלפון","נמרוד נשרי","שני סאסי","שיראל ספרא","ענבר פרים","רועי קורן","שובל קלושינר","שירה ריימן","יקיר שגב"],
     artistsBreak: 7,  // desktop: the names after the 7th (Nimrod Nishri) start a new line
+    artistsBreakTab: 5,  // iPad, Hebrew only: break after Reuma Zoher Chayot instead
     artistsBreakEn: 6,  // English line: break after Eden Halfon
     artistsEn: ["Oscar Abosh","Vered Aharonovitch","Tziki Eisenberg","Shira Gepstein","Reuma Zoher Chayot","Eden Halfon","Nimrod Nishri","Shani Sasi","Shirel Safra","Inbar Frim","Roey Koren","Shoval Kalushiner","Shira Reiman","Yakir Segev"],
     curator: "שני סאסי, ציקי אייזנברג, שיראל ספרא",
@@ -1683,7 +1685,7 @@ function exhibitionView(x,isCurrent,detail){
         <div class="hl-date">${home?`<span class="now-tag">${new Date().toISOString().slice(0,10)<x.start?`בקרוב בחנינא <bdi dir="ltr" lang="en">Coming Soon</bdi>`:`עכשיו בחנינא <bdi dir="ltr" lang="en">Now Showing</bdi>`}</span>`:""}<bdi>${x.datesText?esc(x.datesText):range(x.start,x.end)}</bdi></div>
       </div>
       <div class="hero-sub">
-        <div class="hero-artist${x.artists.length>4?" many":""}"><span class="nms">${nmList(x.artists,x.artistsBreak)}</span>${x.artistsEn?` <bdi class="nms" dir="ltr" lang="en">${nmList(x.artistsEn,x.artistsBreakEn||x.artistsBreak)}</bdi>`:""}</div>
+        <div class="hero-artist${x.artists.length>4?" many":""}"><span class="nms">${nmList(x.artists,x.artistsBreak,x.artistsBreakTab)}</span>${x.artistsEn?` <bdi class="nms" dir="ltr" lang="en">${nmList(x.artistsEn,x.artistsBreakEn||x.artistsBreak)}</bdi>`:""}</div>
         ${x.curator?`<div class="hero-curator">${esc(x.curatorLabel||"אוצרות")}: ${x.curator.split(", ").map(nmSpan).join(", ")}${x.curatorEn?`&ensp;<bdi dir="ltr" lang="en">${esc(x.curatorLabelEn||"Curator")}: ${x.curatorEn.split(", ").map(nmSpan).join(", ")}</bdi>`:""}</div>`:""}
       </div>
     </div>
@@ -1699,7 +1701,7 @@ function exhibitionView(x,isCurrent,detail){
 /* Artist names are never split across lines on mobile; names listed here may break only at "|" (e.g. double surnames) */
 const NAME_BREAKS={"יעל ורטהיים סואן":"יעל ורטהיים|סואן","Yael Wertheim Suan":"Yael Wertheim|Suan","ראומה זוהר חיות":"ראומה זוהר|חיות","Reuma Zoher Chayot":"Reuma Zoher|Chayot","חגית אונמני רובינשטיין":"חגית אונמני|רובינשטיין","Hagit Onmani Rubinstein":"Hagit Onmani|Rubinstein"};
 /* Name list; with `brk`, a desktop-only line break after that many names */
-function nmList(a,brk){return a.map((n,i)=>nmSpan(n)+(i<a.length-1?(brk&&i===brk-1?`,<br class="d-br"> `:", "):"")).join("")}
+function nmList(a,brk,tab){return a.map((n,i)=>nmSpan(n)+(i<a.length-1?","+(brk&&i===brk-1?`<br class="d-br">`:"")+(tab&&i===tab-1?`<br class="t-br">`:"")+" ":"")).join("")}
 function nmSpan(n){return (NAME_BREAKS[n]||n).split("|").map(p=>`<span class="nm">${esc(p)}</span>`).join(" ")}
 // Sale exhibition (opening page): same head as the exhibition template, then details + the poster
 function saleView(x){
