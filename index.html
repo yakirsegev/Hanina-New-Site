@@ -499,9 +499,16 @@ footer.site{font-size:14px}
 /* Tablet / iPad (touch screens 641–1366px): taller slideshow images */
 @media (min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse){
   body .slider .ph.wide,body .to-now .slider .ph.wide,body .to-index .slider .ph.wide{aspect-ratio:2/1}
+  /* Landscape: the wide version of such a slide is shown whole too, not cropped at the sides */
+  body .slider .ph.wide.has-m,body .to-now .slider .ph.wide.has-m,body .to-index .slider .ph.wide.has-m{aspect-ratio:auto;height:auto}
+  body .slider .ph.has-m img{height:auto}
 }
 @media (min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse) and (orientation:portrait){
   body .slider .ph.wide,body .to-now .slider .ph.wide,body .to-index .slider .ph.wide{aspect-ratio:4/3}
+  /* A slide with a phone version: same as on phones, whole poster, before the title and names */
+  body .slider .ph.wide.has-m,body .to-now .slider .ph.wide.has-m,body .to-index .slider .ph.wide.has-m{aspect-ratio:auto}
+  .hero.is-current .to-now:has(.has-m){order:-1}
+  .hero.is-current:has(.has-m) .now-tag{display:none}
 }
 
 
@@ -633,13 +640,7 @@ const SITE = {
       {img:"img/x-relocation-vered2.jpg", w:925, h:1600, artist:"ורד אהרונוביץ", caption:"ורד אהרונוביץ"},
       {img:"img/x-relocation-inbar4.jpg", w:1600, h:1200, artist:"ענבר פרים", caption:"ענבר פרים"},
       {img:"img/x-relocation-yakir2.jpg", w:1600, h:1030, artist:"יקיר שגב", caption:"יקיר שגב"},
-      {img:"img/x-relocation-shani2.jpg", w:1259, h:1600, artist:"שני סאסי", caption:"שני סאסי, שם (חלק 2), תצריב, 2026"},
-      {img:"img/x-relocation-shoval2.jpg", w:1200, h:1600, artist:"שובל קלושינר", caption:"שובל קלושינר"},
-      {img:"img/x-relocation-reuma3.jpg", w:1536, h:1024, artist:"ראומה זוהר חיות", caption:"ראומה זוהר חיות, עיתוק 3"},
-      {img:"img/x-relocation-inbar6.jpg", w:1200, h:1600, artist:"ענבר פרים", caption:"ענבר פרים"},
-      {img:"img/x-relocation-reiman2.jpg", w:1200, h:1600, artist:"שירה ריימן", caption:"שירה ריימן, צלע 2"},
-      {img:"img/x-relocation-eden10.jpg", w:1600, h:1067, artist:"עדן חלפון", caption:"עדן חלפון"},
-      {img:"img/x-relocation-shoval3.jpg", w:1200, h:1600, artist:"שובל קלושינר", caption:"שובל קלושינר"}
+      {img:"img/x-relocation-shani2.jpg", w:1259, h:1600, artist:"שני סאסי", caption:"שני סאסי, שם (חלק 2), תצריב, 2026"}
     ]
   },
   // Current gallery artists — img: portrait or work image; link: external site (optional, otherwise an artist page opens)
