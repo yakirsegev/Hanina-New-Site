@@ -595,6 +595,7 @@ const SITE = {
     titleEn: "Re-Location",
     artists: ["אוסקר אבוש","ורד אהרונוביץ","ציקי אייזנברג","שירה גפשטיין","ראומה זוהר חיות","עדן חלפון","נמרוד נשרי","שני סאסי","שיראל ספרא","ענבר פרים","רועי קורן","שובל קלושינר","שירה ריימן","יקיר שגב"],
     artistsBreak: 7,  // desktop: the names after the 7th (Nimrod Nishri) start a new line
+    artistsBreakEn: 6,  // English line: break after Eden Halfon
     artistsEn: ["Oscar Abosh","Vered Aharonovitch","Tziki Eisenberg","Shira Gepstein","Reuma Zoher Chayot","Eden Halfon","Nimrod Nishri","Shani Sasi","Shirel Safra","Inbar Frim","Roey Koren","Shoval Kalushiner","Shira Reiman","Yakir Segev"],
     curator: "שני סאסי, ציקי אייזנברג, שיראל ספרא",
     curatorEn: "Shani Sasi, Tziki Eisenberg, Shirel Safra",
@@ -1648,7 +1649,7 @@ function exhibitionView(x,isCurrent,detail){
         <div class="hl-date">${home?`<span class="now-tag">${new Date().toISOString().slice(0,10)<x.start?`בקרוב בחנינא <bdi dir="ltr" lang="en">Coming Soon</bdi>`:`עכשיו בחנינא <bdi dir="ltr" lang="en">Now Showing</bdi>`}</span>`:""}<bdi>${x.datesText?esc(x.datesText):range(x.start,x.end)}</bdi></div>
       </div>
       <div class="hero-sub">
-        <div class="hero-artist${x.artists.length>4?" many":""}"><span class="nms">${nmList(x.artists,x.artistsBreak)}</span>${x.artistsEn?` <bdi class="nms" dir="ltr" lang="en">${nmList(x.artistsEn,x.artistsBreak)}</bdi>`:""}</div>
+        <div class="hero-artist${x.artists.length>4?" many":""}"><span class="nms">${nmList(x.artists,x.artistsBreak)}</span>${x.artistsEn?` <bdi class="nms" dir="ltr" lang="en">${nmList(x.artistsEn,x.artistsBreakEn||x.artistsBreak)}</bdi>`:""}</div>
         ${x.curator?`<div class="hero-curator">${esc(x.curatorLabel||"אוצרות")}: ${x.curator.split(", ").map(nmSpan).join(", ")}${x.curatorEn?`&ensp;<bdi dir="ltr" lang="en">${esc(x.curatorLabelEn||"Curator")}: ${x.curatorEn.split(", ").map(nmSpan).join(", ")}</bdi>`:""}</div>`:""}
       </div>
     </div>
