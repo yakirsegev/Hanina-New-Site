@@ -365,6 +365,8 @@ h1.page-title{cursor:pointer}
 @media (min-width:640px){.gallery.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
 /* Desktop: current exhibition inner page keeps each image's own proportions (portrait or landscape), like the About page */
 @media (min-width:641px){.gallery.natural{display:block;columns:2;column-gap:56px;width:85%;margin-inline:auto}.gallery.natural>*{break-inside:avoid;margin:0 0 56px}.gallery.natural .work .ph{aspect-ratio:auto;height:auto}.gallery.natural .work .ph:not(.empty){background:transparent}.gallery.natural .work .ph img{height:auto;object-fit:contain}}
+/* Phones: the same page shows works whole, full width, never cropped */
+@media (max-width:640px){.gallery.natural .work .ph{aspect-ratio:auto;height:auto}.gallery.natural .work .ph:not(.empty){background:transparent}.gallery.natural .work .ph img{width:100%;height:auto;object-fit:contain}}
 .to-now .slides{cursor:pointer;touch-action:pan-y pinch-zoom}
 @media (min-width:641px){.to-now .slider .ph.wide{aspect-ratio:2.318/1}}
 
@@ -611,7 +613,46 @@ const SITE = {
     text: ["פתיחה: יום חמישי, 7.1.27, בשעה 20:00"],
     textEn: ["Opening: Thursday, 7.1.27, 20:00"],
     works: [
-      {img:"img/x-relocation.jpg", caption:""}
+      {img:"img/x-relocation-shani1.jpg", w:1600, h:1577, caption:"שני סאסי, שם (חלק 1), תצריב, 2026"},
+      {img:"img/x-relocation-eden11.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-vered1.jpg", w:925, h:1600, caption:"ורד אהרונוביץ"},
+      {img:"img/x-relocation-inbar3.jpg", w:1600, h:1200, caption:"ענבר פרים"},
+      {img:"img/x-relocation-tziki1.jpg", w:1200, h:1600, caption:"ציקי אייזנברג"},
+      {img:"img/x-relocation-eden2.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-reuma1.jpg", w:1206, h:1001, caption:"ראומה זוהר חיות, עיתוק 1"},
+      {img:"img/x-relocation-yakir1.jpg", w:1600, h:1030, caption:"יקיר שגב"},
+      {img:"img/x-relocation-nimrod3.jpg", w:1600, h:1055, caption:"נמרוד נשרי, טריפטיכון: שלווה, פחד, נטישה"},
+      {img:"img/x-relocation-eden5.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-shoval1.jpg", w:896, h:1200, caption:"שובל קלושינר"},
+      {img:"img/x-relocation-inbar1.jpg", w:1200, h:1600, caption:"ענבר פרים"},
+      {img:"img/x-relocation-oscar1.jpg", w:1066, h:1600, caption:"אוסקר אבוש"},
+      {img:"img/x-relocation-eden3.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-reiman1.jpg", w:1200, h:1600, caption:"שירה ריימן, צלע 1"},
+      {img:"img/x-relocation-nimrod2.jpg", w:493, h:363, caption:"נמרוד נשרי, האחזות"},
+      {img:"img/x-relocation-eden8.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-inbar5.jpg", w:1200, h:1600, caption:"ענבר פרים"},
+      {img:"img/x-relocation-reuma2.jpg", w:1206, h:978, caption:"ראומה זוהר חיות, עיתוק 2"},
+      {img:"img/x-relocation-shirel1.jpg", w:1600, h:1200, caption:"שיראל ספרא"},
+      {img:"img/x-relocation-eden1.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-shoval4.jpg", w:1200, h:1600, caption:"שובל קלושינר"},
+      {img:"img/x-relocation-nimrod1.jpg", w:1600, h:764, caption:"נמרוד נשרי, בכיה לדורות"},
+      {img:"img/x-relocation-eden4.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-vered2.jpg", w:925, h:1600, caption:"ורד אהרונוביץ"},
+      {img:"img/x-relocation-inbar4.jpg", w:1600, h:1200, caption:"ענבר פרים"},
+      {img:"img/x-relocation-eden6.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-yakir2.jpg", w:1600, h:1030, caption:"יקיר שגב"},
+      {img:"img/x-relocation-shani2.jpg", w:1259, h:1600, caption:"שני סאסי, שם (חלק 2), תצריב, 2026"},
+      {img:"img/x-relocation-eden12.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-shoval2.jpg", w:1200, h:1600, caption:"שובל קלושינר"},
+      {img:"img/x-relocation-inbar2.jpg", w:1200, h:1600, caption:"ענבר פרים"},
+      {img:"img/x-relocation-eden9.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-reuma3.jpg", w:1536, h:1024, caption:"ראומה זוהר חיות, עיתוק 3"},
+      {img:"img/x-relocation-nimrod4.jpg", w:527, h:369, caption:"נמרוד נשרי, שמחה ופחד"},
+      {img:"img/x-relocation-eden7.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-inbar6.jpg", w:1200, h:1600, caption:"ענבר פרים"},
+      {img:"img/x-relocation-reiman2.jpg", w:1200, h:1600, caption:"שירה ריימן, צלע 2"},
+      {img:"img/x-relocation-eden10.jpg", w:1600, h:1067, caption:"עדן חלפון"},
+      {img:"img/x-relocation-shoval3.jpg", w:1200, h:1600, caption:"שובל קלושינר"}
     ]
   },
   // Current gallery artists — img: portrait or work image; link: external site (optional, otherwise an artist page opens)
@@ -1660,7 +1701,7 @@ function exhibitionView(x,isCurrent,detail){
   </section>
   ${detail?`<div class="split split-before">${textsBlock(x,true)}</div>`:""}
   ${home?"":`<div class="gallery${isCurrent?" fill two natural":""}">
-    ${(()=>{let k=0;return (x.works||Array.from({length:4},()=>({img:"",caption:""}))).map(w=>{const z=w.img?`<button class="zoom" data-zoom="${k++}" aria-label="הגדלת תמונה">${ph(w.img,"","land")}${isCurrent&&!x.noHoverNames?`<span class="hover-name" aria-hidden="true"><span>${esc(x.artists.join(", "))}</span>${x.artistsEn?`<bdi dir="ltr" lang="en">${esc(x.artistsEn.join(", "))}</bdi>`:""}</span>`:""}</button>`:ph(w.img,"","land");return `<figure class="work">${z}${w.caption?`<figcaption>${esc(w.caption)}</figcaption>`:""}</figure>`}).join("")})()}
+    ${(()=>{let k=0;return (x.works||Array.from({length:4},()=>({img:"",caption:""}))).map(w=>{const z=w.img?`<button class="zoom" data-zoom="${k++}" aria-label="הגדלת תמונה">${w.w?ph(w.img,"","land").replace("<img ",`<img width="${w.w}" height="${w.h}" `):ph(w.img,"","land")}${isCurrent&&!x.noHoverNames?`<span class="hover-name" aria-hidden="true"><span>${esc(x.artists.join(", "))}</span>${x.artistsEn?`<bdi dir="ltr" lang="en">${esc(x.artistsEn.join(", "))}</bdi>`:""}</span>`:""}</button>`:ph(w.img,"","land");return `<figure class="work">${z}${w.caption?`<figcaption>${esc(w.caption)}</figcaption>`:""}</figure>`}).join("")})()}
   </div>
   ${detail?"":`<div class="split split-after">${textsBlock(x)}</div>`}`}`;
 }
