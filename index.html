@@ -581,35 +581,24 @@ const SITE = {
      (title, titleEn, artists, artistsEn, curator…, start, end, img, slides, text, textEn, works) —
      exactly the shape of the "aurem-quisquilia" entry in the archive (Naomi Linzen), which is the model. */
   current: {
-    sale: true,
-    id: "sale-2026",
-    title: "תערוכת מכירה",
-    titleEn: "Hanina Sale",
-    subtitle: "שני סופי שבוע של אמנות ישראלית במחירים נגישים לסוף השנה",
-    start: "2026-12-10", end: "2026-12-19",
-    datesText: "10–12.12 | 17–19.12.2026",
-    weekends: ["10–12.12.2026", "17–19.12.2026"],
-    opening: "יום חמישי, 10.12.26,\nבשעה 18:00",
-    days: "חמישי–שישי–שבת",
-    hours: [["חמישי 10.12 (פתיחה)","18:00–21:00"], ["שישי–שבת","10:00–14:00"], ["חמישי 17.12","13:00–19:00"]],
-    prices: "200–3,000 ₪",
-    address: "שביל המפעל 5, קומה 4,\nתל אביב",
-    payment: "התשלום באשראי או במזומן",
-    count: "90 אמנים ואמניות",
-    poster: "img/sale-2026.jpg",
-    box: {title: "חדש! פרויקט הקופסה הסודית!",
-          text: "עשרות יצירות אמנות בקופסאות קרטון ללא ציון שם האמנים,\nבמחיר של 200 ש״ח | היצירות חתומות בגב הקופסה",
-          img: "img/sale-box.gif"},
-    /* Poster slot: the poster opens, then these images loop with it, every 2 seconds */
-    rotate: ["img/sale-rot-1.jpg","img/sale-rot-2.jpg","img/sale-rot-3.jpg","img/sale-rot-4.jpg","img/sale-rot-5.jpg","img/sale-rot-6.jpg","img/sale-rot-7.jpg","img/sale-rot-8.jpg","img/sale-rot-9.jpg"],
-    rotateMs: 2000,
-    works: [{img:"img/sale-2026.jpg", title:"תערוכת מכירה Hanina Sale · 10–12.12, 17–19.12.2026"},
-      {img:"img/sale-rot-1.jpg", title:""},{img:"img/sale-rot-2.jpg", title:""},{img:"img/sale-rot-3.jpg", title:""},
-      {img:"img/sale-rot-4.jpg", title:""},{img:"img/sale-rot-5.jpg", title:""},{img:"img/sale-rot-6.jpg", title:""}],
-    artists: ["אוסקר אבוש","ורד אהרונוביץ","מיכל אורגיל","יערה אורן","אלחנדרה אוקרט","ציקי אייזנברג","זהר אלף","כרמית אסטגי דבורה","דליה חי אקו","עדי ארגוב","אליהו אריק בוקובזה","לירון בורלא","פנינה ביגץ","נטע בכרך","דניאל מנו בלה","צבי בן ארץ","רותי בן יעקב","אילת בן פורת","טובית בסירטמן","עירית בראל בסן","אורית ברטיני שביט","אדו גולדפרב","אנדרס גורביץ","יפעת גלעדי","שירה גפשטיין",
-      "עדי גרף","אורנה דגני","בת שבע האס","עדי ט. הופמן","רקפת וינר עומר","מיטל וייסמן","ראומה זוהר חיות","נטליה זורבובה","דליה זרחיה","בלה חבצקין","עדן חלפון","הילה חסידים","אבי יאיר","מיכאל יגודין","חנה יגר","אוסנת יהלי-סרבגילי","שי יחזקאלי","אתי יעקבי","עינת יערי","אורית ישי","רעות ישעיהו","ענבל מארי כהן","ללי כץ","אילן כרמי","גילי לב ארי",
-      "דינה לוי","ורד לוי","גילית לוין רונן","שקד ליאור","אגם ליברטי","נעמי לינזן","שירי לס","פלורה מלינש","יבגני מרמן","מירי נשרי","נמרוד נשרי","שני סאסי","ינאי סגל","מאיר סידי","הילה סלעי","שיראל ספרא","עדי עברי","ירמי עדני","דורון עובד","ענת עופר","לילי פישר","טובה פסח","ליהוא פקט","ענבר פרים","רבקה פרס",
-      "איילת צורי","מרינה קוטליאר","רועי קורן","שובל קלושינר","שירה קמרד","ליטל רובינשטיין","אלעד רוזן","רותם רוזנבוים","אירי ישראל רושין","פנינה רייכמן","טליה רז","שירה ריימן","קרן שהם","ליאור שטיינר","יבגניה שייקו","עדו שלמון","איתי שמואלי","אסף שני","רות שצמן","מאירה תדמור"]
+    id: "relocation",
+    title: "התמקמות מחדש",
+    titleEn: "Re-Location",
+    artists: ["אוסקר אבוש","ורד אהרונוביץ","ציקי אייזנברג","שירה גפשטיין","ראומה זוהר חיות","עדן חלפון","נמרוד נשרי","שני סאסי","שיראל ספרא","ענבר פרים","רועי קורן","שובל קלושינר","שירה ריימן","יקיר שגב"],
+    artistsEn: ["Oscar Abosh","Vered Aharonovitch","Tziki Eisenberg","Shira Gepstein","Reuma Zoher Chayot","Eden Halfon","Nimrod Nishri","Shani Sasi","Shirel Safra","Inbar Frim","Roey Koren","Shoval Kalushiner","Shira Reiman","Yakir Segev"],
+    curator: "שני סאסי, ציקי אייזנברג, שיראל ספרא",
+    curatorEn: "Shani Sasi, Tziki Eisenberg, Shirel Safra",
+    curatorLabel: "אוצרים", curatorLabelEn: "Curators",
+    start: "2027-01-07", end: "2027-02-20",
+    opening: "פתיחה: יום חמישי, 7.1.27, בשעה 20:00",
+    openingEn: "Opening: Thu. 7.1.27, 20:00",
+    img: "img/x-relocation.jpg",
+    slides: [{img:"img/x-relocation-wide.jpg", label:""}], slidesOnly: true,
+    text: ["פתיחה: יום חמישי, 7.1.27, בשעה 20:00"],
+    textEn: ["Opening: Thursday, 7.1.27, 20:00"],
+    works: [
+      {img:"img/x-relocation.jpg", caption:""}
+    ]
   },
   // Current gallery artists — img: portrait or work image; link: external site (optional, otherwise an artist page opens)
   artists: [
@@ -1630,6 +1619,7 @@ function slider(slides){
 // Home page slider: the exhibition's slides, then the rest of its work images, same frame
 function homeSlides(x){
   const base=x.slides||[{img:x.img,label:""}], seen=new Set(base.map(s=>s.img));
+  if(x.slidesOnly) return base;
   return base.concat((x.works||[]).filter(w=>w.img&&!seen.has(w.img)&&seen.add(w.img)).map(w=>({img:w.img,label:""})));
 }
 function exhibitionView(x,isCurrent,detail){
@@ -1640,7 +1630,7 @@ function exhibitionView(x,isCurrent,detail){
     <div class="hero-head">
       <div class="hero-top">
         <h1 class="hero-line">${detail?`<a class="title-home" href="#current" title="חזרה לעמוד הראשי">`:""}<span class="hl-title">${esc(x.title)}</span>${x.titleEn?` <bdi class="hl-en" dir="ltr" lang="en">${esc(x.titleEn)}</bdi>`:""}${detail?`</a>`:""}</h1>
-        <div class="hl-date">${home?`<span class="now-tag">עכשיו בחנינא <bdi dir="ltr" lang="en">Now Showing</bdi></span>`:""}<bdi>${x.datesText?esc(x.datesText):range(x.start,x.end)}</bdi></div>
+        <div class="hl-date">${home?`<span class="now-tag">${new Date().toISOString().slice(0,10)<x.start?`בקרוב בחנינא <bdi dir="ltr" lang="en">Coming Soon</bdi>`:`עכשיו בחנינא <bdi dir="ltr" lang="en">Now Showing</bdi>`}</span>`:""}<bdi>${x.datesText?esc(x.datesText):range(x.start,x.end)}</bdi></div>
       </div>
       <div class="hero-sub">
         <div class="hero-artist${x.artists.length>4?" many":""}"><span class="nms">${x.artists.map(nmSpan).join(", ")}</span>${x.artistsEn?` <bdi class="nms" dir="ltr" lang="en">${x.artistsEn.map(nmSpan).join(", ")}</bdi>`:""}</div>
