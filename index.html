@@ -1883,15 +1883,22 @@ function currentWorks(){
   else if(h==="shop") list=SITE.shop.map(b=>({img:b.img,title:b.artist?b.title+" / "+b.artist:b.title}));
   return (list||[]).filter(w=>w.img).map(w=>({img:w.img,title:w.title||w.caption||w.details||"",photo:w.photo||""}));
 }
-function openLightbox(i){
+function openLightbox(i,keep){ // keep: the stage element to leave in place (after a swipe)
   const works=currentWorks(); if(!works.length) return;
   const n=works.length; i=(i+n)%n; const w=works[i];
   if(!lb){lb=document.createElement("div");lb.className="lightbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");document.body.appendChild(lb)}
   lb.dataset.i=i;
-  lb.innerHTML=`<div class="lb-bar"><button class="lb-btn" data-lb="close" aria-label="סגירה">סגירה ✕</button><span><bdi>${i+1} / ${n}</bdi></span></div>
+  const html=`<div class="lb-bar"><button class="lb-btn" data-lb="close" aria-label="סגירה">סגירה ✕</button><span><bdi>${i+1} / ${n}</bdi></span></div>
     <div class="lb-stage">${ph(w.img,"עבודה","land")}</div>
     <div class="lb-bar"><button class="lb-btn" data-lb="prev" aria-label="הקודמת"><span class="lb-arrow">→</span><span class="lb-word"> הקודמת</span></button><span class="lb-cap"><bdi>${esc(w.title)}</bdi>${w.photo?`<span class="lb-photo">צילום: ${esc(w.photo)}</span>`:""}</span><button class="lb-btn" data-lb="next" aria-label="הבאה"><span class="lb-word">הבאה </span><span class="lb-arrow">←</span></button></div>`;
-  lb.hidden=false; lb.querySelector("[data-lb=close]").focus();
+  if(keep){ // the stage never leaves the page; only its image and the two text bars are replaced
+    const t=document.createElement("div"); t.innerHTML=html;
+    const nw=t.querySelector(".lb-stage>.ph"), im=nw.querySelector("img"); if(im) im.loading="eager";
+    keep.querySelector(":scope>.ph").replaceWith(nw);
+    lb.firstElementChild.replaceWith(t.firstElementChild); lb.lastElementChild.replaceWith(t.lastElementChild);
+  } else lb.innerHTML=html;
+  [1,-1].forEach(k=>{new Image().src=works[(i+k+n)%n].img}); // neighbours ready before the finger moves
+  lb.hidden=false; if(!keep) lb.querySelector("[data-lb=close]").focus();
 }
 function closeLightbox(){ if(lb){lb.hidden=true;} }
 /* PERMANENT TEMPLATE: swipe works in every gallery (current, archive, artists, shop), on phones and iPad. Keep it.
@@ -1900,10 +1907,18 @@ function closeLightbox(){ if(lb){lb.hidden=true;} }
 let lbDrag=null, lbSwiped=0;
 // Really pinch-zoomed in? Measured against the page width, because on iPad visualViewport.scale can differ from 1 without any pinch
 function pinched(){const v=window.visualViewport;return !!v&&v.width<document.documentElement.clientWidth*.9}
+// After a swipe: the image that slid in stays on screen until its replacement is decoded underneath, so nothing blinks
+function lbArrive(d){
+  const shown=d.sides.find(x=>+x.dataset.k===d.go), st=d.st;
+  openLightbox(d.i+d.go,st);
+  d.sides.forEach(x=>{if(x!==shown) x.remove()});
+  const im=st.querySelector(":scope>.ph img"), done=()=>shown.remove();
+  if(im&&im.decode) im.decode().then(()=>requestAnimationFrame(()=>requestAnimationFrame(done)),done); else done();
+}
 function lbSettle(){ // finish a slide that is still moving
   const d=lbDrag; if(!d||!d.settling) return;
   clearTimeout(d.timer); lbDrag=null;
-  if(lb&&!lb.hidden){ if(d.go) openLightbox(d.i+d.go); else {d.sides.forEach(x=>x.remove()); d.cur.style.cssText="";} }
+  if(lb&&!lb.hidden){ if(d.go) lbArrive(d); else {d.sides.forEach(x=>x.remove()); d.cur.style.cssText="";} }
 }
 document.addEventListener("touchstart",e=>{
   const inStage=!!e.target.closest(".lb-stage");
@@ -1918,8 +1933,8 @@ document.addEventListener("touchstart",e=>{
     return;
   }
   const st=inStage&&lb.querySelector(".lb-stage"); if(!st||currentWorks().length<2) return;
-  const t=e.touches[0];
-  lbDrag={st,cur:st.querySelector(".ph"),i:+lb.dataset.i,x:t.clientX,y:t.clientY,t:Date.now(),dx:0,on:false,sides:[],w:innerWidth};
+  const t=e.touches[0]; st.querySelectorAll(".lb-side").forEach(x=>x.remove());
+  lbDrag={st,cur:st.querySelector(":scope>.ph"),i:+lb.dataset.i,x:t.clientX,y:t.clientY,t:Date.now(),dx:0,on:false,sides:[],w:innerWidth};
 },{passive:true});
 function lbTouchMove(e){
   const d=lbDrag; if(!d||d.settling||e.touches.length>1) return;
