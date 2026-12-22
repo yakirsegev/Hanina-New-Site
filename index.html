@@ -261,6 +261,9 @@ h1.page-title{cursor:pointer}
 .lb-btn:hover{font-weight:500}
 .lb-stage{display:grid;place-items:center;min-height:0;position:relative}
 .lightbox{overflow:hidden}
+/* Swipe: the browser leaves sideways drags to the page; on iPad, images are also not picked up for drag-and-drop */
+.lb-stage{touch-action:pan-y pinch-zoom}
+.lb-stage img,.slider img{-webkit-user-drag:none}
 .lb-side{position:absolute;inset:0;display:grid;place-items:center;min-height:0;pointer-events:none}
 .lb-stage .ph{width:min(100%,1100px);max-height:100%}
 .lb-stage .ph{cursor:zoom-out}
@@ -318,6 +321,8 @@ h1.page-title{cursor:pointer}
 br.t-br{display:none}
 /* iPad: no desktop line breaks in the artist names; only the iPad one (artistsBreakTab) */
 @media (min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse){br.d-br{display:none}br.t-br{display:inline}.t-keep{white-space:nowrap}.hero-artist .nm,.hero-curator .nm{white-space:nowrap}}
+/* Phone held sideways: no forced line breaks in the artist names, they simply fill the line, as in portrait */
+@media (min-width:641px) and (max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse){br.d-br,br.t-br{display:none}.t-keep{white-space:normal}}
 @media (max-width:640px){footer.site .city-m{display:inline}footer.site .city-d{display:none}}
 /* Mobile footer: no grey text */
 @media (max-width:640px){
@@ -1893,6 +1898,8 @@ function closeLightbox(){ if(lb){lb.hidden=true;} }
    Enlarged image, touch screens: the image follows the finger, with its neighbours beside it.
    Right-to-left: dragging right brings the next image, like the arrow on the left. */
 let lbDrag=null, lbSwiped=0;
+// Really pinch-zoomed in? Measured against the page width, because on iPad visualViewport.scale can differ from 1 without any pinch
+function pinched(){const v=window.visualViewport;return !!v&&v.width<document.documentElement.clientWidth*.9}
 function lbSettle(){ // finish a slide that is still moving
   const d=lbDrag; if(!d||!d.settling) return;
   clearTimeout(d.timer); lbDrag=null;
@@ -1906,7 +1913,7 @@ document.addEventListener("touchstart",e=>{
     e.target.addEventListener("touchmove",lbTouchMove,{passive:false});
     e.target.addEventListener("touchend",()=>lbEnd(false)); e.target.addEventListener("touchcancel",()=>lbEnd(true));
   }
-  if(!lb||lb.hidden||e.touches.length>1||(window.visualViewport&&visualViewport.scale>1.01)){
+  if(!lb||lb.hidden||e.touches.length>1||pinched()){
     if(lbDrag){lbDrag.sides.forEach(x=>x.remove());lbDrag.cur.style.cssText="";lbDrag=null} // second finger: pinch zoom, not a swipe
     return;
   }
@@ -1943,7 +1950,7 @@ function lbEnd(cancel){
   if(!d.on){lbDrag=null;return}
   lbSwiped=Date.now();
   const fast=Math.abs(d.dx)>30&&Math.abs(d.dx)/(Date.now()-d.t)>.4;
-  d.go=!cancel&&(Math.abs(d.dx)>d.w*.2||fast)?(d.dx>0?1:-1):0;
+  d.go=(Math.abs(d.dx)>Math.min(d.w*.2,120)||(fast&&!cancel))?(d.dx>0?1:-1):0;
   const ms=matchMedia("(prefers-reduced-motion:reduce)").matches?0:240;
   d.settling=true; lbMove(d,d.go*d.w,ms); d.timer=setTimeout(lbSettle,ms+20);
 }
@@ -2023,7 +2030,7 @@ let swipeX=null,swipeY=null,justSwiped=0;
 document.addEventListener("touchstart",e=>{const sl=e.target.closest("[data-slider]");if(!sl||e.touches.length>1||sl.querySelectorAll(".slide").length<2){swipeX=null;return}const t=e.touches[0];swipeX=t.clientX;swipeY=t.clientY},{passive:true});
 document.addEventListener("touchend",e=>{
   if(swipeX===null) return; const sl=e.target.closest("[data-slider]"); if(!sl||e.touches.length){swipeX=null;return}
-  if(window.visualViewport&&visualViewport.scale>1.01){swipeX=null;return} // zoomed in: let the finger pan, not change image
+  if(pinched()){swipeX=null;return} // zoomed in: let the finger pan, not change image
   const t=e.changedTouches[0],dx=t.clientX-swipeX,dy=t.clientY-swipeY; swipeX=null;
   if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)) return;
   const items=[...sl.querySelectorAll(".slide")],n=items.length,cur=items.findIndex(x=>!x.hidden);
