@@ -322,7 +322,7 @@ br.t-br{display:none}
 /* iPad: no desktop line breaks in the artist names; only the iPad one (artistsBreakTab) */
 @media (min-width:641px) and (max-width:1366px) and (hover:none) and (pointer:coarse){br.d-br{display:none}br.t-br{display:inline}.t-keep{white-space:nowrap}.hero-artist .nm,.hero-curator .nm{white-space:nowrap}}
 /* Phone held sideways: no forced line breaks in the artist names, they simply fill the line, as in portrait */
-@media (min-width:641px) and (max-height:500px) and (orientation:landscape) and (hover:none) and (pointer:coarse){br.d-br,br.t-br{display:none}.t-keep{white-space:normal}}
+@media (min-width:641px) and (max-height:500px) and (orientation:landscape){br.d-br,br.t-br{display:none}.t-keep{white-space:normal}.hero-artist .nm,.hero-curator .nm{white-space:nowrap}}
 @media (max-width:640px){footer.site .city-m{display:inline}footer.site .city-d{display:none}}
 /* Mobile footer: no grey text */
 @media (max-width:640px){
@@ -2108,9 +2108,18 @@ document.addEventListener("click",e=>{
   e.preventDefault(); go(h);
 });
 /* Mobile: artist-name lists may tighten letter-spacing by up to ~4px per line, only when that pulls a name up and saves a line */
+// Phone held sideways: the names shrink a little (18px down to 14px at most), to the largest size that gives the fewest lines
+function fitNamesWide(box){
+  const lines=()=>[...box.querySelectorAll(".nms")].reduce((k,t)=>k+new Set([...t.querySelectorAll(".nm")].map(n=>Math.round(n.getBoundingClientRect().top))).size,0);
+  let best=lines(), size="";
+  for(let f=17.75;f>=14;f-=.25){ box.style.fontSize=f+"px"; const l=lines(); if(l<best){best=l;size=f+"px"} }
+  box.style.fontSize=size;
+}
 function fitNames(){
   const els=app.querySelectorAll(".hero-artist .nms,.card .a");
   els.forEach(t=>t.style.letterSpacing="");
+  const box=app.querySelector(".hero.is-current .hero-artist"); if(box) box.style.fontSize="";
+  if(box&&matchMedia("(min-width:641px) and (max-height:500px) and (orientation:landscape)").matches){ fitNamesWide(box); return; }
   if(!matchMedia("(max-width:640px)").matches) return;
   const lines=t=>new Set([...t.querySelectorAll(".nm")].map(n=>Math.round(n.getBoundingClientRect().top))).size;
   els.forEach(t=>{
